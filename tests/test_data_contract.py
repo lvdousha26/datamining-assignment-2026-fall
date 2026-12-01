@@ -15,6 +15,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from conftest import require_data
+
 # 项目根目录：默认取本文件上一级，可用环境变量 QUANT_ROOT 覆盖（CI / 换机器不必改代码）
 ROOT = os.environ.get('QUANT_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -91,8 +93,7 @@ def test_daily_ret_bounded(daily_ret):
 def test_data_dictionary_complete():
     """数据字典不能有空白释义——课程作业要求每字段都有含义"""
     p = f'{ROOT}/reports/data_dictionary.csv'
-    if not os.path.exists(p):
-        pytest.skip('data_dictionary.csv 不存在')
+    require_data(p, 'data_dictionary.csv')
     d = pd.read_csv(p)
     assert len(d) >= 100
     blank = d[d['中文含义'].isna() | (d['中文含义'].astype(str).str.strip() == '')]
