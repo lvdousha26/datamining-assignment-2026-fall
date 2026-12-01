@@ -197,7 +197,6 @@ def main():
     open(f'{ROOT}/reports/governance_ab.md', 'w', encoding='utf-8', newline='\n').write('\n'.join(md))
     imp.to_csv(f'{ROOT}/reports/governance_impute.csv', index=False, encoding='utf-8')
     od.to_csv(f'{ROOT}/reports/governance_outlier.csv', index=False, encoding='utf-8')
-    mdf.to_csv(f'{ROOT}/reports/governance_missing.csv', index=False, encoding='utf-8')
     print('\n→', f'{ROOT}/reports/governance_ab.md')
 
 
